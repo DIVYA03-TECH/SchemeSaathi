@@ -1,0 +1,43 @@
+import type { UpsertOpportunityInput } from '../store.ts';
+import type { SchemeStatusLabel, SourceTrustStatus } from '../types.ts';
+
+export interface CatalogSeedInput {
+  name: string;
+  description: string;
+  opportunity_type: UpsertOpportunityInput['opportunity_type'];
+  scheme_category?: string | null;
+  scheme_categories?: string[] | null;
+  scheme_status_label?: SchemeStatusLabel | null;
+  objectives?: string[] | null;
+  target_beneficiaries?: string | null;
+  important_dates?: string | null;
+  government_level: UpsertOpportunityInput['government_level'];
+  state: string;
+  district_eligibility?: string | null;
+  organization: string;
+  department: string | null;
+  eligibility: string;
+  age_min?: number | null;
+  age_max?: number | null;
+  qualification?: string | null;
+  academic_year?: string | null;
+  branch?: string | null;
+  minimum_cgpa?: number | null;
+  income_limit?: number | null;
+  category_eligibility?: string[] | null;
+  gender_eligibility?: string | null;
+  disability_eligibility?: string | null;
+  occupation_eligibility?: string[] | null;
+  farmer_status_required?: boolean | null;
+  source_trust_status?: SourceTrustStatus | null;
+  benefits: string;
+  stipend?: string | null;
+  location?: string | null;
+  mode?: string | null;
+  application_deadline?: string | null;
+  application_process: string[];
+  required_documents: string[];
+  application_url: string;
+  source_url: string;
+  status?: UpsertOpportunityInput['status'];
+}

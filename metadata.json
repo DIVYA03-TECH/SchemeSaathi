@@ -1,0 +1,6 @@
+{
+  "name": "India Schemes & Internships Intelligence Portal",
+  "description": "Discover personalized Indian government schemes, scholarships, internships, and apprenticeships tailored to your profile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

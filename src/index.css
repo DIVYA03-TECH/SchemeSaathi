@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --forest-green: #123B2A;
+    --primary-green: #198754;
+    --warm-cream: #FFF9EC;
+    --soft-ivory: #FAF8F0;
+    --saffron: #F5A623;
+    --soft-teal: #75B9B3;
+    --light-coral: #F3A69A;
+    --ink: #123B2A;
+    --body-ink: #355E4B;
+    --border-warm: #E5DEC9;
+
+    --font-display: "Poppins", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Gurmukhi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Gurmukhi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--warm-cream);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color: #FFF9EC;
+    background-color: #0C261B;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #198754;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes ss-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ss-orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0px) scale(1.06);
+  }
+}
+
+@keyframes ss-orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 22px, 0px) scale(0.95);
+  }
+}
+
+@keyframes ss-float-card {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes ss-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.38);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(25, 135, 84, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0);
+  }
+}
+
+@keyframes ss-cube-spin {
+  0% {
+    transform: rotateX(-16deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-16deg) rotateY(360deg);
+  }
+}
+
+@keyframes ss-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.ss-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #123B2A 0%,
+    #198754 42%,
+    #D48806 72%,
+    #123B2A 100%
+  );
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ss-shimmer 6s ease-in-out infinite;
+}
+
+.ss-cta-pulse {
+  animation: ss-pulse-ring 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.ss-orb-a {
+  animation: ss-orb-drift-a 16s ease-in-out infinite;
+}
+
+.ss-orb-b {
+  animation: ss-orb-drift-b 19s ease-in-out infinite;
+}
+
+.ss-error-shake {
+  animation: ss-shake 0.35s ease-in-out;
+}
+
+.ss-hero-top-feather {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%);
+}
+
+@media (hover: none) {
+  .ss-tilt-card:hover {
+    transform: none !important;
+  }
+  .ss-tilt-card:active {
+    transform: scale(0.98) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ss-shimmer-text,
+  .ss-cta-pulse,
+  .ss-orb-a,
+  .ss-orb-b,
+  .ss-float-card,
+  .ss-cube-spin,
+  .ss-error-shake,
+  .animate-bounce,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .ss-shimmer-text {
+    background: none;
+    color: #198754;
+  }
+  .ss-hero-stack-3d,
+  .ss-tilt-card {
+    transform: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #123B2A !important;
+  }
+  .print-checklist-card {
+    border: 1.5px solid #123B2A !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
